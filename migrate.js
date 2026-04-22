@@ -10,14 +10,14 @@
  *  - Pass 2: resolve FK raw values to PocketBase relation IDs.
  */
 
-const SUPABASE_URL = process.env.SUPABASE_URL || 'YOUR_SUPABASE_URL';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ordhgyuqatgagldlsyul.supabase.co';
 const SUPABASE_SERVICE_ROLE_KEY =
-  process.env.SUPABASE_SERVICE_ROLE_KEY || 'YOUR_SUPABASE_SERVICE_ROLE_KEY';
+  process.env.SUPABASE_SERVICE_ROLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9yZGhneXVxYXRnYWdsZGxzeXVsIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MjM1MTAzMywiZXhwIjoyMDg3OTI3MDMzfQ.Q4Xs_OHDkBoez9yd7rtasa-D-_iR1w798KMPk8pWnnc';
 const POCKETBASE_URL = process.env.POCKETBASE_URL || 'http://127.0.0.1:8090';
 const POCKETBASE_ADMIN_EMAIL =
-  process.env.POCKETBASE_ADMIN_EMAIL || 'YOUR_POCKETBASE_ADMIN_EMAIL';
+  process.env.POCKETBASE_ADMIN_EMAIL || 'officialmogofm@gmail.com';
 const POCKETBASE_ADMIN_PASSWORD =
-  process.env.POCKETBASE_ADMIN_PASSWORD || 'YOUR_POCKETBASE_ADMIN_PASSWORD';
+  process.env.POCKETBASE_ADMIN_PASSWORD || 'Mogofmofficial@1234';
 
 const SUPABASE_SCHEMA = process.env.SUPABASE_SCHEMA || 'public';
 const BATCH_SIZE = Number(process.env.MIGRATION_BATCH_SIZE || 1000);
@@ -27,7 +27,30 @@ const POCKETBASE_PAGE_SIZE = Number(process.env.POCKETBASE_PAGE_SIZE || 200);
  * Keep parent tables first.
  * Add all your tables here in dependency order.
  */
-const TABLES = ['episodes_MogoFm', 'series_content', 'user_data'];
+const TABLES = [// 1. Core / Parent Tables (Inpar doosri tables depend karti hain)
+  'user_data',
+  'app_configs',
+  'app_banners',
+  'promo_codes',
+  'store_ad_packs',
+  'store_coin_packs',
+  'store_limited_offers',
+  'store_subscriptions',
+  'admin_campaigns',
+
+  // 2. Main Content Tables
+  'series_content_MogoFm',
+  'episodes_MogoFM',
+
+  // 3. Child Tables (Ye users aur episodes se connected hoti hain)
+  'series_ratings',
+  'comments',
+  'transactions',
+  'unlocked_content',
+  'user_unlocked_episodes',
+  'user_notifications',
+  'watch_history'
+];
 
 /**
  * Optional manual FK overrides/additions.
